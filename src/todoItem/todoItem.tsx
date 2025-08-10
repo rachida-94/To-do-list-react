@@ -18,25 +18,25 @@ const TodoItem = ({ todo }: { todo: Todo }) => {
 
   return (
     <div className="flex items-center justify-between p-2 border rounded shadow-sm bg-white dark:bg-gray-800 dark:text-white">
-      {/* Left-aligned buttons */}
+      
       <div className="flex gap-2">
         {!Edit && (
           <button
             onClick={() => setEdit(true)}
-            className="px-2 py-1 bg-yellow-400 hover:bg-yellow-500 text-black rounded transition-colors duration-200"
+            className="px-2 py-1 bg-yellow-400 hover:bg-yellow-500 text-black rounded "
           >
             Edit
           </button>
         )}
         <button
           onClick={() => deleteTodo(todo.id)}
-          className="px-2 py-1 bg-red-500 hover:bg-red-600 text-white rounded transition-colors duration-200"
+          className="px-2 py-1 bg-red-500 hover:bg-red-600 text-white rounded "
         >
           Delete
         </button>
       </div>
 
-      {/* Todo content */}
+      
       <div className="flex items-center gap-2">
         <input
           type="checkbox"
