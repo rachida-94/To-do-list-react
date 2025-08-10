@@ -4,12 +4,13 @@ import TodoItem from "../todoItem/todoItem";
 import { useState } from "react";
 import { FilterContext } from "../FilterContext/FilterContext";
 export default function TodoList (){
+  
     const context = useContext(TodoContext);
     const filterCtx=useContext(FilterContext)
   const[theme,setTheme]=useState<"light"|"Dark">('light')
   if (!context || !filterCtx) return <p>Error:Missing Provider</p>
 
-  const { todos,toggleTodo,clearCompleted } = context
+  const { todos,clearCompleted } = context
   const toggleTheme=()=>setTheme((t)=>(t ==="light" ? "Dark":"light"))
   const {filter,setFilter}=filterCtx
   const filteredTodos=todos.filter(todo=>{
@@ -33,18 +34,14 @@ export default function TodoList (){
             </div>
             
                 {filteredTodos.length === 0 ? (
-        <p>No todos yet!</p>
+         <p>No todos yet!</p>
       ) : (
         <ul className="space-y-2">
           {filteredTodos.map((todo) => (
-            <li key={todo.id} className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                checked={todo.completed}
-                onChange={() => toggleTodo(todo.id)}
-              />
-              <span className={todo.completed?"line-through":""}>{todo.text}</span>
-            </li>
+            <TodoItem 
+            key={todo.id}
+            todo={todo}
+            />
           ))}
         </ul>
       )}

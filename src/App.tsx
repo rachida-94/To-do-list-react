@@ -2,9 +2,7 @@
 import './index.css'
 import { TodoProvider } from './provider/provider'
 import TodoInput from './todoInput/todoInput'
-import TodoItem from './todoItem/todoItem'
-import { useContext} from 'react'
-import { TodoContext } from './provider/provider'
+
 import TodoList from './todoList/todoList'
 import { ThemeProvider } from './context/themeContext'
 import { FilterProvider } from './FilterContext/FilterContext'
